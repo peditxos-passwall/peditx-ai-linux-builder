@@ -38,8 +38,8 @@ jobs:
         with:
           name: peditx-ai-linux
           path: |
-            src-tauri/target/release/bundle/*.AppImage
-            src-tauri/target/release/bundle/*.deb
+            src-tauri/target/release/bundle/appimage/*.AppImage
+            src-tauri/target/release/bundle/deb/*.deb
           if-no-files-found: error
       - name: Create GitHub Release on peditx/PeDitX-AI
         if: ${{ github.event.inputs.tag != '' || startsWith(github.ref, 'refs/tags/') }}
@@ -51,8 +51,8 @@ jobs:
             TAG="${GITHUB_REF#refs/tags/}"
           fi
           gh release create "$TAG" \
-            src-tauri/target/release/bundle/*.AppImage \
-            src-tauri/target/release/bundle/*.deb \
+            src-tauri/target/release/bundle/appimage/*.AppImage \
+            src-tauri/target/release/bundle/deb/*.deb \
             --repo peditx/PeDitX-AI \
             --title "PeDitX-AI $TAG" \
             --notes "Linux AppImage + deb – built by CI on peditxos-passwall/peditx-ai-linux-builder"
